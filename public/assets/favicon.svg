@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<defs>
+  <linearGradient id="g" x1="8" y1="8" x2="58" y2="57" gradientUnits="userSpaceOnUse"><stop stop-color="#56C5FF"/><stop offset=".48" stop-color="#6C82F5"/><stop offset="1" stop-color="#F29ACD"/></linearGradient>
+  <linearGradient id="s" x1="21" y1="17" x2="45" y2="49" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset=".55" stop-color="#DDF7FF"/><stop offset="1" stop-color="#F8DDF2"/></linearGradient>
+</defs>
+<circle cx="32" cy="32" r="20.5" stroke="url(#g)" stroke-width="4.2"/>
+<ellipse cx="32" cy="32" rx="28" ry="10.1" transform="rotate(-31 32 32)" stroke="url(#g)" stroke-width="3.3"/>
+<path d="M32 15.5 36.9 27.1 48.5 32 36.9 36.9 32 48.5 27.1 36.9 15.5 32 27.1 27.1 32 15.5Z" fill="url(#s)" stroke="#7187F1" stroke-width="1.35" stroke-linejoin="round"/>
+<path d="M49.8 11.1c3.8.2 5.6 2 5.7 5.8-3.9-.1-5.7-1.9-5.7-5.8Z" fill="#F19CCB"/>
+<path d="M12.5 43.5c1.7-2.3 4.5-2.5 6.3-.7-1.7 2.4-4.6 2.6-6.3.7Z" fill="#7BCBFF"/>
+<circle cx="52.5" cy="45.5" r="1.8" fill="#F19CCB"/>
+<circle cx="13.2" cy="19.3" r="1.5" fill="#75BDFB"/>
+</svg>

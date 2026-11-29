@@ -1,0 +1,14 @@
+ADMIN_TOKEN=""
+MAX_UPLOAD_MB="25"
+MAIL_FROM="次元CDN <no-reply@example.com>"
+ADMIN_EMAIL="admin@example.com"
+RESEND_API_KEY=""
+SMTP_RELAY_URL=""
+SMTP_RELAY_TOKEN=""
+
+# Turnstile 可选配置；未配置时使用图片验证码
+TURNSTILE_SITE_KEY=""
+TURNSTILE_SECRET_KEY=""
+TURNSTILE_HOSTNAME=""
+CAPTCHA_LENGTH="4"
+DEPLOYMENT_MODE="cloudflare"

@@ -1,0 +1,63 @@
+{
+  "name": "jigen-cdn",
+  "version": "1.0.0",
+  "description": "次元CDN — 次元世界，漫天星域",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "bin": {
+    "jigen-cdn": "src/cli.js"
+  },
+  "files": [
+    "src/",
+    "public/",
+    "migrations/",
+    "wrangler.toml",
+    "README.md",
+    ".env.example",
+    "Dockerfile",
+    "docker-compose.yml",
+    ".dev.vars.example",
+    ".dockerignore",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node src/local.js",
+    "dev": "node --watch src/local.js",
+    "dev:cf": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "node --check src/index.js && node --check src/local.js && node --check src/certificates.js && node --check src/cli.js && node --check public/assets/admin.js && node --check public/assets/motion.js && node --check tests/cdn-routing.test.js",
+    "db:local": "wrangler d1 migrations apply jigen-cdn --local",
+    "db:remote": "wrangler d1 migrations apply jigen-cdn --remote",
+    "pack:check": "npm pack --dry-run",
+    "test": "node tests/cdn-routing.test.js"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nino-natsume/Jigen-CDN.git"
+  },
+  "homepage": "https://github.com/nino-natsume/Jigen-CDN#readme",
+  "bugs": {
+    "url": "https://github.com/nino-natsume/Jigen-CDN/issues"
+  },
+  "keywords": [
+    "cdn",
+    "cloudflare-workers",
+    "r2",
+    "d1",
+    "static-assets",
+    "self-hosted",
+    "jigen-cdn"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "AGPL-3.0-or-later"
+}

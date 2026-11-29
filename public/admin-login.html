@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#40345f"><meta name="description" content="次元CDN管理控制台安全登录"><title>管理员登录 · 次元CDN</title><link rel="preconnect" href="https://fonts.107211.xyz" crossorigin><link rel="stylesheet" href="/assets/app.css"><script src="/assets/motion.js" defer></script><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="shortcut icon" href="/assets/favicon.ico"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"></head>
+<body class="auth-theme auth-admin">
+<main class="auth-stage">
+  <section class="auth-art" aria-label="次元CDN管理登录视觉区域">
+    <a class="brand auth-brand" href="/"><span class="brand-mark"><img src="/assets/jigen-symbol.webp" alt="" aria-hidden="true"></span><span>次元CDN<small>JIGEN CONTENT DELIVERY</small></span></a>
+    <div class="auth-copy"><span class="auth-kicker"><i></i> ADMIN PORTAL</span><h1>次元 CDN<br><em>管理中心</em></h1></div>
+    <div class="auth-art-foot"><span>次元世界，漫天星域</span><span>RESTRICTED AREA</span></div>
+  </section>
+  <section class="auth-panel">
+    <form class="auth-box auth-form admin-auth-form" id="admin-login">
+      <nav class="auth-page-links" aria-label="管理登录导航"><a href="/login">用户入口</a><a href="/">返回主页</a></nav><div class="auth-form-heading"><h2>管理员验证</h2></div><div class="auth-form-scroll">
+      <label class="field"><span>管理员令牌</span><input id="admin-token" type="password" autocomplete="current-password" required placeholder="输入 ADMIN_TOKEN"></label>
+    </div><div class="auth-form-actions"><button class="btn auth-submit auth-action" type="submit">验证并进入管理台 <span>→</span></button><p id="admin-msg" class="form-msg" aria-live="polite"></p></div></form>
+  </section>
+</main>
+<script>
+(()=>{const sources=['https://t.alcy.cc/ycy','https://t.alcy.cc/mp'];const source=sources[Math.floor(Math.random()*sources.length)];document.documentElement.style.setProperty('--auth-wallpaper',`url(\"${source}?v=${Date.now()}\")`);})();
+
+const $=s=>document.querySelector(s);
+async function readApiResponse(response){const text=await response.text();let data;try{data=text?JSON.parse(text):{}}catch{throw Error(`API 未返回 JSON（HTTP ${response.status}）。请检查服务端 API 日志。响应：${text.slice(0,100)}`)}if(!response.ok)throw Error(data.error||`验证失败（HTTP ${response.status}）`);return data}
+$('#admin-login').onsubmit=async e=>{e.preventDefault();const token=$('#admin-token').value.trim();$('#admin-msg').textContent='正在验证…';try{const r=await fetch('/api/admin/auth',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',body:JSON.stringify({token})}),d=await readApiResponse(r);if(!d.success)throw Error('管理员凭据无效');sessionStorage.setItem('jigen_admin_token',token);location.href='/admin'}catch(x){$('#admin-msg').textContent=x.message}};
+</script></body></html>

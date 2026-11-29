@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f8fd"><title>管理控制台 · 次元CDN</title>
+<link rel="preconnect" href="https://fonts.107211.xyz" crossorigin>
+<link rel="stylesheet" href="/assets/app.css"><link rel="stylesheet" href="/assets/admin.css">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script src="/assets/admin.js" defer></script>
+</head>
+<body class="admin-theme">
+<div class="admin-shell">
+  <aside class="admin-sidebar">
+    <a class="admin-brand" href="/" aria-label="次元CDN 首页">
+      <img src="/assets/jigen-symbol.webp" alt="" width="38" height="38"><span>次元CDN<small>CONTROL PANEL</small></span>
+    </a>
+    <div class="admin-nav-label">控制台</div>
+    <nav class="admin-nav" aria-label="管理导航">
+      <a class="active" href="#overview"><span class="nav-icon">▦</span>运营概览</a>
+      <a href="#cdn-nodes"><span class="nav-icon">⌁</span>CDN 节点</a>
+      <a href="#applications"><span class="nav-icon">▤</span>账户审核</a>
+      <a href="#cert-requests"><span class="nav-icon">◇</span>证书申请</a>
+      <a href="#host-certificate"><span class="nav-icon">▣</span>主机证书</a>
+      <a href="#mail"><span class="nav-icon">✉</span>邮件服务</a>
+    </nav>
+    <div class="admin-sidebar-foot"><span class="online-dot"></span><span>管理服务已连接<small>仅授权管理员可访问</small></span></div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="admin-breadcrumb"><span>次元CDN</span><i>/</i><strong>管理控制台</strong></div>
+      <div class="admin-top-actions"><span class="admin-session"><span class="online-dot"></span>管理员会话</span><button class="btn secondary small" id="admin-logout" type="button">退出管理</button></div>
+    </header>
+
+    <main class="admin-content">
+      <section class="admin-heading" id="overview">
+        <div><span class="admin-eyebrow">OVERVIEW / SYSTEM STATUS</span><h1>运营概览</h1><p>查看 CDN 节点、账户申请与证书服务状态。</p></div>
+        <button class="btn admin-primary" id="refresh-all" type="button"><span>↻</span>刷新数据</button>
+      </section>
+
+      <section class="admin-metrics" aria-label="系统指标">
+        <article class="metric-card"><div class="metric-label"><span class="metric-icon blue">⌁</span>已配置节点</div><strong id="nodes-count">—</strong><small><b id="nodes-active">—</b> 个启用 · <b id="nodes-online">—</b> 个在线</small></article>
+        <article class="metric-card"><div class="metric-label"><span class="metric-icon violet">▤</span>待审核账户</div><strong id="app-count">—</strong><small>已完成邮箱验证</small></article>
+        <article class="metric-card"><div class="metric-label"><span class="metric-icon cyan">◇</span>待处理证书申请</div><strong id="request-count">—</strong><small>等待审核或签发</small></article>
+        <article class="metric-card"><div class="metric-label"><span class="metric-icon green">▣</span>主机证书域名</div><strong id="host-state">—</strong><small>Node.js / Docker 环境</small></article>
+      </section>
+
+      <section class="admin-panel" id="cdn-nodes">
+        <div class="panel-heading"><div><span class="section-kicker">DELIVERY NETWORK</span><h2>CDN 节点管理</h2><p>配置边缘节点、权重与可用性。健康检查会验证节点及目标资源。</p></div><button class="btn secondary small" id="nodes-refresh" type="button">重新检测</button></div>
+        <div class="node-overview-strip"><div><strong id="nodes-summary-count">0</strong><span>已登记节点</span></div><div><strong id="nodes-summary-active">0</strong><span>启用节点</span></div><div class="node-routing-state"><span class="online-dot"></span><span>加权路由已启用</span></div></div>
+        <div class="node-management-grid">
+          <div class="node-table-pane">
+            <div class="sub-heading"><h3>节点列表</h3><span>最多 100 个节点</span></div>
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>节点 / 区域</th><th>节点地址</th><th>权重</th><th>运行状态</th><th>操作</th></tr></thead><tbody id="nodes-list"><tr><td colspan="5" class="empty-cell">正在读取节点…</td></tr></tbody></table></div>
+          </div>
+          <aside class="node-editor">
+            <div class="sub-heading"><h3>节点配置</h3><span>NODE CONFIG</span></div>
+            <form id="node-form" class="admin-form">
+              <input type="hidden" id="node-id">
+              <label class="admin-field"><span>节点名称</span><input id="node-name" maxlength="80" required placeholder="东京边缘节点"></label>
+              <label class="admin-field"><span>节点 URL</span><input id="node-url" type="url" maxlength="240" required placeholder="https://cdn-tyo.example.com"></label>
+              <label class="admin-field"><span>区域标识 <small>仅作标签，不参与地理调度</small></span><input id="node-region" maxlength="40" placeholder="TYO"></label>
+              <label class="admin-field"><span>分流权重 <small>1–100</small></span><input id="node-weight" type="number" min="1" max="100" step="1" value="1" required></label>
+              <label class="admin-switch"><input id="node-enabled" type="checkbox" checked><span>加入 CDN 调度</span></label>
+              <div class="admin-form-actions"><button class="btn admin-primary" id="node-save" type="submit">添加节点</button><button class="btn secondary" id="node-cancel" type="button" hidden>取消编辑</button></div>
+            </form>
+            <p id="nodes-msg" class="admin-result" aria-live="polite"></p>
+          </aside>
+        </div>
+        <div class="admin-notice"><strong>部署要求</strong><span>多节点必须共享同一对象存储，并确保所有节点运行兼容版本。Cloudflare Workers 建议将各入口绑定到相同 D1 / R2 资源。Node.js / Docker 默认使用本地 SQLite 与磁盘存储，不会自动跨主机同步。</span></div>
+      </section>
+
+      <section class="admin-panel" id="applications">
+        <div class="panel-heading"><div><span class="section-kicker">ACCOUNT ACCESS</span><h2>账户接入审核</h2><p>邮箱验证完成的接入申请。</p></div><span class="panel-count">待审核 <b id="app-count-label">—</b></span></div>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>账户邮箱</th><th>网站 / 项目</th><th>用途说明</th><th>申请时间</th><th>审核操作</th></tr></thead><tbody id="applications-list"><tr><td colspan="5" class="empty-cell">正在加载…</td></tr></tbody></table></div>
+        <p id="application-msg" class="admin-result"></p>
+      </section>
+
+      <section class="admin-panel" id="cert-requests">
+        <div class="panel-heading"><div><span class="section-kicker">CERTIFICATE REQUESTS</span><h2>个人证书申请</h2><p>审核用户提交的域名证书需求。</p></div></div>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>申请账户</th><th>域名</th><th>联系邮箱</th><th>状态</th><th>申请时间</th><th>处理</th></tr></thead><tbody id="requests-list"><tr><td colspan="6" class="empty-cell">正在加载…</td></tr></tbody></table></div>
+        <p id="request-msg" class="admin-result"></p>
+      </section>
+
+      <section class="admin-panel" id="host-certificate">
+        <div class="panel-heading"><div><span class="section-kicker">HOST TLS</span><h2>主机 SSL / TLS 证书</h2><p>适用于 Node.js / Docker 主机部署。</p></div><span class="admin-tag">管理员专属</span></div>
+        <div class="admin-notice notice-muted"><strong>部署说明</strong><span>Cloudflare Workers 使用平台托管 TLS，不提供主机 acme.sh。主机证书签发或导入后，仍需在 Nginx、Caddy 等反向代理配置证书路径并重载服务。</span></div>
+        <p id="cert-status" class="admin-result">正在读取证书状态…</p>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>域名</th><th>证书状态</th><th>有效期</th><th>续签偏好</th><th>操作</th></tr></thead><tbody id="managed-certs"><tr><td colspan="5" class="empty-cell">读取证书列表…</td></tr></tbody></table></div>
+        <div class="certificate-tools">
+          <div class="tool-card"><div class="sub-heading"><h3>ACME 证书签发</h3><span>ACME.SH</span></div>
+            <label class="admin-field"><span>域名</span><input id="cert-domain" placeholder="cdn.example.com"></label>
+            <label class="admin-field"><span>联系邮箱</span><input id="cert-email" type="email" placeholder="admin@example.com"></label>
+            <label class="admin-switch"><input id="cert-renew" type="checkbox"><span>保存自动续签偏好</span></label>
+            <div class="tool-actions"><button class="btn secondary" id="acme-install" type="button">安装 / 检查 acme.sh</button><button class="btn admin-primary" id="acme-issue" type="button">申请证书</button><button class="btn secondary" id="cert-save" type="button">保存设置</button></div>
+          </div>
+          <div class="tool-card"><div class="sub-heading"><h3>导入已有证书</h3><span>PEM</span></div>
+            <label class="admin-field"><span>证书 PEM / fullchain</span><textarea id="cert-pem" rows="4" placeholder="-----BEGIN CERTIFICATE-----"></textarea></label>
+            <label class="admin-field"><span>私钥 PEM</span><textarea id="key-pem" rows="4" placeholder="-----BEGIN PRIVATE KEY-----"></textarea></label>
+            <label class="admin-field"><span>中间证书链 <small>可选</small></span><textarea id="chain-pem" rows="2"></textarea></label>
+            <button class="btn admin-primary" id="cert-upload" type="button">验证并保存证书</button>
+          </div>
+        </div>
+        <p id="cert-msg" class="admin-result"></p>
+      </section>
+
+      <section class="admin-panel mail-panel" id="mail">
+        <div class="panel-heading"><div><span class="section-kicker">MAIL DELIVERY</span><h2>邮件服务测试</h2><p>发送测试邮件以检查 SMTP / Resend 通道。</p></div></div>
+        <div class="mail-test-form"><label class="admin-field"><span>测试收件邮箱</span><input id="test-email" type="email" placeholder="ops@example.com"></label><button class="btn admin-primary" id="mail-test" type="button">发送测试邮件</button></div>
+        <p id="mail-msg" class="admin-result"></p>
+      </section>
+
+      <footer class="admin-footer">次元CDN <span>·</span> 管理控制台 <span>·</span> v1.0.0</footer>
+    </main>
+  </div>
+</div>
+</body>
+</html>

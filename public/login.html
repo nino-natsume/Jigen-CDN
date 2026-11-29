@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4a2c2"><meta name="description" content="次元CDN用户控制台登录"><title>用户登录 · 次元CDN</title><link rel="preconnect" href="https://fonts.107211.xyz" crossorigin><link rel="stylesheet" href="/assets/app.css"><script src="/assets/motion.js" defer></script><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="shortcut icon" href="/assets/favicon.ico"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"></head>
+<body class="auth-theme auth-user">
+<main class="auth-stage">
+  <section class="auth-art" aria-label="次元CDN登录视觉区域">
+    <a class="brand auth-brand" href="/"><span class="brand-mark"><img src="/assets/jigen-symbol.webp" alt="" aria-hidden="true"></span><span>次元CDN<small>JIGEN CONTENT DELIVERY</small></span></a>
+    <div class="auth-copy"><span class="auth-kicker"><i></i> USER PORTAL</span><h1>次元 CDN<br><em>用户中心</em></h1></div>
+    <div class="auth-art-foot"><span>次元世界，漫天星域</span><span>EST. JIGEN CDN</span></div>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-form-wrap">
+      <form class="auth-box auth-form auth-view" id="login-form">
+        <nav class="auth-page-links" aria-label="账户导航"><a href="/register">创建账户</a><a href="/">返回主页</a></nav><div class="auth-form-heading"><h2>欢迎回来</h2></div><div class="auth-form-scroll">
+        <label class="field"><span>邮箱地址</span><input name="email" type="email" autocomplete="username" required placeholder="name@example.com"></label>
+        <label class="field"><span>登录密码</span><input name="password" type="password" autocomplete="current-password" required placeholder="输入登录密码"></label>
+        <div class="captcha-box" id="login-captcha" data-captcha><span class="captcha-title">安全验证</span><div class="captcha-view">正在加载验证组件…</div></div>
+      </div><div class="auth-form-actions"><button class="btn auth-submit auth-action" type="submit">登录用户控制台 <span>→</span></button><p class="form-msg" id="login-msg" aria-live="polite"></p><button class="btn secondary auth-action" id="show-reset" type="button">忘记密码 · 重置登录密码 <span>→</span></button></div></form>
+      <form class="auth-box auth-form auth-view" id="reset-form" hidden>
+        <nav class="auth-page-links" aria-label="密码找回导航"><button class="auth-nav-button" id="back-login" type="button">返回登录</button><a href="/">返回主页</a></nav><div class="auth-form-heading"><h2>重置密码</h2></div><div class="auth-form-scroll">
+        <label class="field"><span>注册邮箱</span><input id="reset-email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+        <div class="captcha-box" id="reset-captcha" data-captcha><span class="captcha-title">安全验证</span><div class="captcha-view">正在加载验证组件…</div></div>
+        <label class="field"><span>6 位验证码</span><input id="reset-code" inputmode="numeric" maxlength="6" required placeholder="输入邮箱验证码"></label>
+        <label class="field"><span>新密码（至少 10 位）</span><input id="reset-password" type="password" minlength="10" maxlength="128" required placeholder="设置新密码"></label>
+      </div><div class="auth-form-actions"><button type="button" class="btn secondary auth-action" id="reset-send">发送重置验证码</button><button type="button" class="btn auth-submit auth-action" id="reset-submit">确认重置密码 <span>→</span></button><p class="form-msg" id="reset-msg" aria-live="polite"></p></div></form>
+    </div>
+  </section>
+</main>
+<script>
+(()=>{const sources=['https://t.alcy.cc/ycy','https://t.alcy.cc/mp'];const source=sources[Math.floor(Math.random()*sources.length)];document.documentElement.style.setProperty('--auth-wallpaper',`url("${source}?v=${Date.now()}")`);})();
+const $=s=>document.querySelector(s),api=async(p,o={})=>{const r=await fetch(p,{credentials:'same-origin',cache:'no-store',...o}),t=await r.text();let d;try{d=t?JSON.parse(t):{}}catch{throw Error(`API 未返回 JSON（HTTP ${r.status}），请检查服务端 API 日志。`)}if(!r.ok)throw Error(d.error||`请求失败（HTTP ${r.status}）`);return d},post=d=>({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});let loader;
+async function loadTs(){if(window.turnstile)return;if(!loader)loader=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.onload=ok;s.onerror=no;document.head.append(s)});await loader}
+async function cap(el){const v=el.querySelector('.captcha-view');el.dataset.mode='';try{if(el.dataset.widget&&window.turnstile)window.turnstile.remove(el.dataset.widget);el.dataset.widget='';el.dataset.token='';const d=await api('/api/captcha');el.dataset.mode=d.mode;if(d.mode==='turnstile'){v.innerHTML='<div class="captcha-turnstile"></div>';await loadTs();el.dataset.widget=window.turnstile.render(v.firstChild,{sitekey:d.siteKey,theme:'light',callback:t=>el.dataset.token=t,'expired-callback':()=>el.dataset.token=''})}else{el.dataset.id=d.id;v.innerHTML=`<div class="captcha-image-row"><img class="captcha-image" src="${d.image}" alt="图片验证码"><button class="btn secondary small" type="button" data-refresh>更换</button></div><input class="captcha-input" inputmode="numeric" maxlength="${d.length}" placeholder="输入 ${d.length} 位验证码">`}}catch{v.textContent='验证码加载失败，请刷新页面'}}
+async function getCap(el){if(!el.dataset.mode)await cap(el);if(el.dataset.mode==='turnstile')return el.dataset.token?{turnstileToken:el.dataset.token}:null;const code=el.querySelector('.captcha-input')?.value.trim();return el.dataset.id&&code?{captchaId:el.dataset.id,captchaCode:code}:null}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-refresh]');if(b)cap(b.closest('[data-captcha]'))});
+function show(view){$('#login-form').hidden=view!=='login';$('#reset-form').hidden=view!=='reset';const form=view==='login'?$('#login-form'):$('#reset-form');const scroll=form.querySelector('.auth-form-scroll');if(scroll)scroll.scrollTop=0;const target=view==='login'?$('#login-form input[name="email"]'):$('#reset-email');target?.focus();if(view==='reset')cap($('#reset-captcha'))}
+$('#show-reset').onclick=()=>show('reset');$('#back-login').onclick=()=>show('login');$('#reset-form').onsubmit=e=>e.preventDefault();
+$('#login-form').onsubmit=async e=>{e.preventDefault();const c=await getCap($('#login-captcha'));if(!c){$('#login-msg').textContent='请完成安全验证';return}try{await api('/api/login',post({...Object.fromEntries(new FormData(e.currentTarget)),...c}));location.href='/user'}catch(x){$('#login-msg').textContent=x.message;cap($('#login-captcha'))}};
+$('#reset-send').onclick=async()=>{const c=await getCap($('#reset-captcha'));if(!c){$('#reset-msg').textContent='请完成安全验证';return}try{const d=await api('/api/password/forgot',post({email:$('#reset-email').value,...c}));$('#reset-msg').textContent=d.message;$('#reset-msg').className='form-msg success'}catch(x){$('#reset-msg').textContent=x.message}finally{cap($('#reset-captcha'))}};
+$('#reset-submit').onclick=async()=>{const c=await getCap($('#reset-captcha'));if(!c){$('#reset-msg').textContent='请完成安全验证';return}try{const d=await api('/api/password/reset',post({email:$('#reset-email').value,code:$('#reset-code').value,password:$('#reset-password').value,...c}));$('#reset-msg').textContent=d.message;$('#reset-msg').className='form-msg success'}catch(x){$('#reset-msg').textContent=x.message}finally{cap($('#reset-captcha'))}};
+cap($('#login-captcha'));$('#login-form').querySelector('input').focus();
+</script></body></html>

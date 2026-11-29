@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f8ff"><meta name="description" content="次元CDN：静态资源托管、访问密钥与个人域名证书申请。">
+<title>次元CDN · 静态资源托管与分发</title>
+<link rel="preconnect" href="https://fonts.107211.xyz" crossorigin>
+<link rel="stylesheet" href="/assets/app.css"><script src="/assets/motion.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="shortcut icon" href="/assets/favicon.ico"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"></head>
+<body class="home-body">
+<header class="site-header">
+  <div class="home-wrap header-inner">
+    <a class="home-brand" href="/" aria-label="次元CDN 首页"><span class="home-brand-mark"><img src="/assets/jigen-symbol.webp" alt="" aria-hidden="true"></span><span>次元CDN<small>JIGEN CDN</small></span></a>
+    <nav class="home-nav" aria-label="主导航"><a href="#platform">产品功能</a><a href="#deployment">部署方式</a></nav>
+    <div class="header-actions"><a class="header-login" href="/login">登录</a><a class="home-button home-button-sm" href="/register">创建账户 <span>↗</span></a><a class="github-link" href="https://github.com/nino-natsume/Jigen-CDN" target="_blank" rel="noopener noreferrer" aria-label="GitHub 项目仓库" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.47-.28-5.07-1.23-5.07-5.49 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.06 1.14a10.6 10.6 0 0 1 5.57 0c2.12-1.44 3.06-1.14 3.06-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.98 0 4.27-2.6 5.2-5.08 5.48.4.35.75 1.02.75 2.06V22c0 .29.2.63.77.52A11.1 11.1 0 0 0 12 .9Z"/></svg></a></div>
+    <button class="nav-toggle" aria-label="打开导航" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main>
+  <section class="home-hero">
+    <div class="home-wrap hero-grid">
+      <div class="hero-copy">
+        <div class="hero-badge"><i></i> 静态资源托管与分发</div>
+        <h1>欢迎使用<br>次元 CDN 服务！</h1>
+        <p class="hero-intro">统一托管图片、脚本与样式文件。集中管理资源、访问密钥和域名证书。</p>
+        <div class="hero-actions"><a class="home-button" href="/register">创建账户 <span>→</span></a><a class="home-button home-button-outline" href="/login">用户登录</a></div>
+        <div class="hero-partners"><span>支持的运行环境</span><div><b>NODE.JS</b><i></i><b>DOCKER</b><i></i><b>CLOUDFLARE WORKERS</b><i></i><b>REST API</b></div></div>
+      </div>
+      <div class="hero-visual" aria-label="次元CDN 看板娘">
+        <div class="hero-orbit hero-orbit-a"></div><div class="hero-orbit hero-orbit-b"></div>
+        <div class="hero-float hero-float-top"><span class="hero-float-icon">↗</span><span><b>全球边缘网络</b><small>EDGE DELIVERY · LOW LATENCY</small></span></div>
+        <img class="home-mascot" src="/assets/eri-mascot.webp" alt="次元CDN 看板娘" fetchpriority="high">
+        <div class="hero-float hero-float-bottom"><span class="hero-live-dot"></span><span><b>资源与域名</b><small>FILES · API · TLS</small></span></div>
+        <div class="hero-visual-caption"><span>JIGEN CDN</span><b>次元世界 · 漫天星域</b></div>
+      </div>
+    </div>
+  </section>
+  <section class="home-strip"><div class="home-wrap strip-inner"><span>平台功能</span><div><b>资源托管</b><i></i><b>API 密钥</b><i></i><b>缓存管理</b><i></i><b>CDN 节点</b><i></i><b>SSL / TLS</b></div></div></section>
+  <section class="home-section" id="platform">
+    <div class="home-wrap"><div class="section-heading"><div><small>PLATFORM</small><h2>资源与域名，统一管理</h2><p>常用功能集中在一个控制台。</p></div></div>
+      <div class="capability-grid">
+        <article class="cap-card"><div class="cap-top"><span class="cap-icon">▤</span><small>01 / STORAGE</small></div><h3>静态资源</h3><p>上传、查看和删除图片、脚本、样式等文件。</p><a href="/login">用户控制台 <b>→</b></a></article>
+        <article class="cap-card"><div class="cap-top"><span class="cap-icon">⌘</span><small>02 / API</small></div><h3>访问密钥</h3><p>创建和撤销 API Key，管理项目访问权限。</p><a href="/login">前往用户控制台 <b>→</b></a></article>
+        <article class="cap-card"><div class="cap-top"><span class="cap-icon">↻</span><small>03 / CACHE</small></div><h3>缓存管理</h3><p>配置缓存并按需刷新资源。</p><a href="/login">前往用户控制台 <b>→</b></a></article>
+        <article class="cap-card"><div class="cap-top"><span class="cap-icon">◇</span><small>04 / SSL</small></div><h3>个人证书</h3><p>提交域名证书申请，并查看审核与签发进度。</p><a href="/login">前往用户控制台 <b>→</b></a></article>
+        <article class="cap-card"><div class="cap-top"><span class="cap-icon">⌁</span><small>05 / EDGE</small></div><h3>CDN 节点配置</h3><p>管理多区域节点、启用状态与分流权重，让资源请求按节点配置分配。</p><span class="cap-admin-label">节点由站点管理员统一配置</span></article>
+      </div>
+    </div>
+  </section>
+  <section class="deployment-section" id="deployment"><div class="home-wrap deployment-grid"><div><small>DEPLOYMENT</small><h2>选择部署环境</h2><p>根据存储、邮件和证书需求选择运行方式。</p></div><div class="deploy-options"><article><span>01</span><div><b>Node.js / Docker</b><small>本地磁盘与 SQLite 存储</small></div></article><article><span>02</span><div><b>Cloudflare Workers</b><small>Workers、D1 与 R2</small></div></article><div class="deploy-note">部署参数与操作步骤见 README。</div></div></div></section>
+</main>
+<footer class="home-footer"><div class="home-wrap footer-inner"><a class="home-brand" href="/"><span class="home-brand-mark"><img src="/assets/jigen-symbol.webp" alt="" aria-hidden="true"></span><span>次元CDN<small>JIGEN CDN</small></span></a><span>© JIGEN CDN · 1.0.0</span></div></footer>
+<script>
+const navToggle=document.querySelector('.nav-toggle');
+navToggle?.addEventListener('click',()=>{const open=document.querySelector('.site-header').classList.toggle('nav-open');navToggle.setAttribute('aria-expanded',String(open));});
+document.querySelectorAll('.home-nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.site-header').classList.remove('nav-open');navToggle?.setAttribute('aria-expanded','false')}));
+</script>
+</body></html>

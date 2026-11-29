@@ -1,0 +1,21 @@
+services:
+  jigen-cdn:
+    build: .
+    container_name: jigen-cdn
+    restart: unless-stopped
+    cap_add:
+      - NET_BIND_SERVICE
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      DEPLOYMENT_MODE: docker
+      DATA_DIR: /app/data
+      CERT_DIR: /app/data/certs
+    ports:
+      - "${PORT:-3000}:3000"
+      - "80:80" # ACME HTTP standalone challenge (optional)
+    volumes:
+      - cdn_data:/app/data
+volumes:
+  cdn_data:

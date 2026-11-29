@@ -1,0 +1,30 @@
+name = "jigen-cdn"
+main = "src/index.js"
+compatibility_date = "2026-11-27"
+compatibility_flags = ["global_fetch_strictly_public"]
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/cdn/*", "/admin*", "/register", "/login", "/user", "/internal/mail"]
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "jigen-cdn"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "jigen-cdn"
+database_id = "00000000-0000-0000-0000-000000000000" # 部署前替换为真实 ID
+migrations_dir = "migrations"
+
+[vars]
+MAX_UPLOAD_MB = "25"
+CAPTCHA_LENGTH = "4"
+DEPLOYMENT_MODE = "cloudflare"
+TURNSTILE_SITE_KEY = ""
+TURNSTILE_HOSTNAME = ""
+MAIL_FROM = "次元CDN <no-reply@example.com>"
+ADMIN_EMAIL = ""
+PUBLIC_BASE_URL = ""
