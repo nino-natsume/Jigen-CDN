@@ -1,6 +1,6 @@
 {
   "name": "jigen-cdn",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "次元CDN — 次元世界，漫天星域",
   "type": "module",
   "engines": {
